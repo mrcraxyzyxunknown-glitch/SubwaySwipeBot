@@ -1,22 +1,19 @@
-# Subway Swipe Bot — Android starter
-
-This is a **starter source project**, not a finished APK or an obstacle-aware bot.
-
-## What it does
-- Uses Android Accessibility Service gesture support.
-- Sends a repeating test pattern: left, right, up, down, about once every 1.1 seconds.
-- START and STOP buttons control the pattern.
-
-## Important limitation
-It does **not** capture or understand the game screen. It cannot identify trains, barriers, coins, or safe lanes, so the pattern may cause the player to crash. It is only a first test that confirms Android can send swipes to the game.
-
-## Build
-1. Open this folder in Android Studio.
-2. Let Gradle sync.
-3. Build > Build Bundle(s) / APK(s) > Build APK(s).
-4. Install the generated APK on your Android phone.
-5. Open the app, tap ENABLE ACCESSIBILITY, and enable Subway Swipe Bot.
-6. Open the game in Chrome. Return to the bot app and tap START.
-7. Tap STOP to stop gestures.
-
-Android Studio is normally used on a computer. This ZIP contains source code only; it is not an installable APK. Review the accessibility permission carefully: it allows the app to send gestures across apps while enabled.
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:label="Subway Swipe Bot" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".SwipeAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="false"
+            android:label="Subway Swipe Bot">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config"/>
+        </service>
+    </application>
+</manifest>
