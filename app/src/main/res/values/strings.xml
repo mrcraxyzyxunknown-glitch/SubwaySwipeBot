@@ -1,0 +1,3 @@
+<resources>
+    <string name="service_description">Allows the app to send swipe gestures when you press Start.</string>
+</resources>
