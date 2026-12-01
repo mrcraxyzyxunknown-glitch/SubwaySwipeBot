@@ -1,0 +1,22 @@
+# Subway Swipe Bot — Android starter
+
+This is a **starter source project**, not a finished APK or an obstacle-aware bot.
+
+## What it does
+- Uses Android Accessibility Service gesture support.
+- Sends a repeating test pattern: left, right, up, down, about once every 1.1 seconds.
+- START and STOP buttons control the pattern.
+
+## Important limitation
+It does **not** capture or understand the game screen. It cannot identify trains, barriers, coins, or safe lanes, so the pattern may cause the player to crash. It is only a first test that confirms Android can send swipes to the game.
+
+## Build
+1. Open this folder in Android Studio.
+2. Let Gradle sync.
+3. Build > Build Bundle(s) / APK(s) > Build APK(s).
+4. Install the generated APK on your Android phone.
+5. Open the app, tap ENABLE ACCESSIBILITY, and enable Subway Swipe Bot.
+6. Open the game in Chrome. Return to the bot app and tap START.
+7. Tap STOP to stop gestures.
+
+Android Studio is normally used on a computer. This ZIP contains source code only; it is not an installable APK. Review the accessibility permission carefully: it allows the app to send gestures across apps while enabled.
